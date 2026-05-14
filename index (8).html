@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOSTLY — Boostez Vos Réseaux Sociaux</title>
+<meta name="description" content="Boostez votre Instagram, TikTok et YouTube. Followers réels, livraison instantanée, qualité premium.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-deep:#05010f;
+  --bg-darker:#0a0118;
+  --bg-card:#12082a;
+  --bg-card-light:#1a0d3a;
+  --cyan:#00f0ff;
+  --cyan-dim:rgba(0,240,255,.4);
+  --magenta:#ff00e5;
+  --magenta-dim:rgba(255,0,229,.4);
+  --purple:#b026ff;
+  --green:#39ff14;
+  --whatsapp:#25D366;
+  --text:#e8e3ff;
+  --text-dim:#9d92c4;
+  --text-faded:#5d4f8a;
+  --border:rgba(0,240,255,.15);
+}
+
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Rajdhani',sans-serif;
+  background:var(--bg-deep);
+  color:var(--text);
+  overflow-x:hidden;
+  position:relative;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Grid background */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,240,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,0,229,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:1;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(60px)}}
+
+/* Cosmic orbs */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%,rgba(176,38,255,.2),transparent 50%),
+    radial-gradient(ellipse 50% 60% at 80% 70%,rgba(0,240,255,.18),transparent 50%),
+    radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,0,229,.12),transparent 50%);
+  pointer-events:none;
+  z-index:0;
+  animation:cosmicFloat 15s ease-in-out infinite;
+}
+@keyframes cosmicFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-20px)}}
+
+/* ===== NAVIGATION ===== */
+.bl-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,1,15,.7);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,240,255,.1);
+}
+.bl-logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;font-weight:900;letter-spacing:4px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+}
+.bl-logo::before{
+  content:'◆';-webkit-text-fill-color:var(--cyan);
+  font-size:14px;
+  animation:logoBeat 2s ease-in-out infinite;
+  text-shadow:0 0 15px var(--cyan);
+}
+@keyframes logoBeat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+
+.bl-nav-links{display:flex;gap:32px;align-items:center}
+.bl-nav-links a{
+  color:var(--text-dim);text-decoration:none;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  transition:all .3s;position:relative;
+}
+.bl-nav-links a:hover{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.bl-nav-cta{
+  padding:10px 22px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  color:var(--bg-deep) !important;
+  font-weight:800 !important;font-size:12px !important;
+  border:none;cursor:pointer;transition:all .3s;
+  box-shadow:0 0 20px rgba(0,240,255,.3);
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+.bl-nav-cta:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,0,229,.6)}
+
+.bl-mobile-btn{display:none;background:none;border:1px solid var(--cyan);color:var(--cyan);padding:8px 12px;font-size:18px;cursor:pointer}
+.bl-mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(5,1,15,.98);backdrop-filter:blur(20px);padding:20px;border-bottom:1px solid var(--cyan-dim);z-index:99;flex-direction:column;gap:18px}
+.bl-mobile-menu.open{display:flex}
+.bl-mobile-menu a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--border)}
+
+/* ===== HERO ===== */
+.bl-hero{
+  position:relative;min-height:100vh;
+  padding:140px 40px 80px;
+  display:flex;align-items:center;
+  z-index:2;
+}
+.bl-hero-inner{max-width:1300px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+
+.bl-hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;
+  border:1px solid var(--cyan-dim);
+  background:rgba(0,240,255,.05);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:24px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,0 50%);
+  animation:badgePulse 2.5s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{box-shadow:inset 0 0 20px rgba(0,240,255,.1)}50%{box-shadow:inset 0 0 30px rgba(0,240,255,.3)}}
+.bl-hero-badge::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);animation:dotPulse 1.5s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.bl-hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(42px,6.5vw,86px);
+  font-weight:900;line-height:.95;letter-spacing:-2px;
+  margin-bottom:24px;text-transform:uppercase;
+}
+.bl-hero h1 .line1{
+  display:block;
+  background:linear-gradient(180deg,#fff,#9d92c4);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:slideInLeft .9s cubic-bezier(.34,1.56,.64,1) both;
+}
+.bl-hero h1 .line2{
+  display:block;
+  color:transparent;-webkit-text-stroke:2px var(--cyan);
+  text-shadow:0 0 30px rgba(0,240,255,.5);
+  animation:slideInRight .9s .15s cubic-bezier(.34,1.56,.64,1) both;
+}
+.bl-hero h1 .line3{
+  display:block;
+  background:linear-gradient(90deg,var(--magenta) 0%,var(--cyan) 50%,var(--purple) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% auto;
+  animation:slideInLeft .9s .3s cubic-bezier(.34,1.56,.64,1) both,gradientShift 4s linear .3s infinite;
+}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.bl-hero p{
+  font-size:18px;line-height:1.7;color:var(--text-dim);
+  max-width:540px;margin-bottom:36px;
+  animation:fadeUp .9s .5s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.bl-hero-buttons{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .9s .7s both;margin-bottom:48px}
+
+.bl-btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  color:var(--bg-deep);
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:14px;
+  letter-spacing:2px;text-transform:uppercase;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+  box-shadow:0 0 30px rgba(0,240,255,.4);
+}
+.bl-btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 50px rgba(255,0,229,.6)}
+.bl-btn-primary svg{width:18px;height:18px}
+
+.bl-btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+  transition:all .3s;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+.bl-btn-ghost:hover{background:rgba(0,240,255,.1);box-shadow:0 0 20px rgba(0,240,255,.5)}
+
+.bl-hero-stats{display:flex;gap:40px;flex-wrap:wrap;animation:fadeUp .9s .9s both}
+.bl-stat{position:relative}
+.bl-stat-num{
+  font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.bl-stat-lbl{font-size:11px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-top:6px;font-family:'JetBrains Mono',monospace}
+
+/* Hero 3D rotating visual */
+.bl-hero-visual{
+  position:relative;
+  height:500px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1200px;
+}
+.bl-3d-scene{
+  position:relative;
+  width:380px;height:380px;
+  transform-style:preserve-3d;
+  animation:sceneRotate 25s linear infinite;
+}
+@keyframes sceneRotate{
+  from{transform:rotateY(0) rotateX(15deg)}
+  to{transform:rotateY(360deg) rotateX(15deg)}
+}
+
+.bl-3d-platform{
+  position:absolute;
+  width:140px;height:140px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  border:2px solid;
+  background:rgba(10,1,24,.7);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:24px;
+  box-shadow:0 0 40px currentColor;
+  font-size:60px;
+}
+.bl-3d-platform.p1{
+  transform:translate(-50%,-50%) translateZ(150px);
+  border-color:var(--cyan);color:var(--cyan);
+}
+.bl-3d-platform.p2{
+  transform:translate(-50%,-50%) rotateY(120deg) translateZ(150px);
+  border-color:var(--magenta);color:var(--magenta);
+}
+.bl-3d-platform.p3{
+  transform:translate(-50%,-50%) rotateY(240deg) translateZ(150px);
+  border-color:var(--purple);color:var(--purple);
+}
+
+.bl-3d-platform svg{width:80px;height:80px;filter:drop-shadow(0 0 15px currentColor)}
+
+/* Floating particles */
+.bl-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bl-particle{
+  position:absolute;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(-100vh) translateX(50px);opacity:0}
+}
+
+/* ===== SECTION TITLE ===== */
+.bl-section-title{text-align:center;margin-bottom:60px;position:relative;z-index:2}
+.bl-section-tag{
+  display:inline-block;padding:6px 16px;
+  border:1px solid var(--magenta-dim);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--magenta);
+  margin-bottom:16px;
+  background:rgba(255,0,229,.05);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,0 50%);
+}
+.bl-section-title h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(36px,4.5vw,56px);
+  font-weight:900;line-height:1.05;letter-spacing:-1px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.bl-section-title h2 .grad{
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.bl-section-title p{font-size:16px;color:var(--text-dim);max-width:580px;margin:0 auto;line-height:1.7}
+
+/* ===== PLATFORMS SECTION ===== */
+.bl-platforms{padding:100px 40px;position:relative;z-index:2}
+.bl-plat-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.bl-plat-card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(18,8,42,.8),rgba(10,1,24,.9));
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  padding:40px 30px;
+  text-align:center;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  cursor:pointer;
+  overflow:hidden;
+}
+.bl-plat-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,var(--accent-color,var(--cyan)) 0%,transparent 60%);
+  opacity:.1;transition:opacity .4s;
+  pointer-events:none;
+}
+.bl-plat-card:hover{transform:translateY(-10px);border-color:var(--accent-color,var(--cyan))}
+.bl-plat-card:hover::before{opacity:.25}
+.bl-plat-card.instagram{--accent-color:#E1306C}
+.bl-plat-card.tiktok{--accent-color:var(--cyan)}
+.bl-plat-card.youtube{--accent-color:#FF0000}
+
+.bl-plat-icon{
+  width:90px;height:90px;margin:0 auto 24px;
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--accent-color);
+  box-shadow:0 0 30px var(--accent-color);
+  position:relative;
+  animation:iconFloat 4s ease-in-out infinite;
+}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bl-plat-icon svg{width:50px;height:50px;color:var(--accent-color);filter:drop-shadow(0 0 10px var(--accent-color))}
+
+.bl-plat-card h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:12px;color:#fff;
+}
+.bl-plat-card p{color:var(--text-dim);font-size:14px;line-height:1.6;margin-bottom:24px}
+.bl-plat-feat{display:flex;flex-direction:column;gap:8px;text-align:left;margin-bottom:24px}
+.bl-plat-feat-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)}
+.bl-plat-feat-item svg{width:16px;height:16px;color:var(--green);flex-shrink:0}
+
+/* ===== PACKS / PRICING ===== */
+.bl-packs{padding:100px 40px;position:relative;z-index:2}
+.bl-packs-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+}
+.bl-pack{
+  position:relative;
+  background:linear-gradient(180deg,rgba(18,8,42,.9),rgba(10,1,24,.95));
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  padding:40px 30px 32px;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden;
+}
+.bl-pack::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.bl-pack:hover::before{transform:scaleX(1)}
+.bl-pack:hover{transform:translateY(-12px);border-color:var(--cyan)}
+
+.bl-pack.featured{
+  border-color:var(--magenta);
+  background:linear-gradient(180deg,rgba(255,0,229,.08),rgba(10,1,24,.95));
+  transform:scale(1.05);
+}
+.bl-pack.featured::before{transform:scaleX(1)}
+.bl-pack.featured:hover{transform:scale(1.05) translateY(-12px)}
+
+.bl-pack-badge{
+  position:absolute;top:-1px;right:20px;
+  background:linear-gradient(135deg,var(--magenta),var(--purple));
+  color:#fff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 14px;
+  clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,0 100%);
+  animation:badgeBlink 2s ease-in-out infinite;
+}
+@keyframes badgeBlink{0%,100%{box-shadow:0 0 15px rgba(255,0,229,.6)}50%{box-shadow:0 0 25px rgba(255,0,229,.9)}}
+
+.bl-pack-name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:16px;
+}
+.bl-pack-amount{
+  font-family:'Orbitron',sans-serif;
+  font-size:64px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:4px;
+}
+.bl-pack-followers{
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;color:var(--text-dim);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;
+}
+.bl-pack-price{
+  display:flex;align-items:baseline;gap:8px;margin-bottom:28px;
+  padding-bottom:24px;border-bottom:1px solid var(--border);
+}
+.bl-pack-price-num{
+  font-family:'Orbitron',sans-serif;
+  font-size:36px;font-weight:900;color:#fff;
+}
+.bl-pack-price-currency{font-size:18px;color:var(--text-dim);font-weight:600}
+.bl-pack-price-free{
+  font-family:'Orbitron',sans-serif;
+  font-size:36px;font-weight:900;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.bl-pack-features{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:12px}
+.bl-pack-features li{
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;color:var(--text);
+}
+.bl-pack-features li svg{
+  width:18px;height:18px;color:var(--cyan);flex-shrink:0;
+  filter:drop-shadow(0 0 4px var(--cyan));
+}
+.bl-pack-features li.disabled{color:var(--text-faded);text-decoration:line-through}
+.bl-pack-features li.disabled svg{color:var(--text-faded);filter:none}
+
+.bl-pack-btn{
+  width:100%;
+  padding:14px 20px;
+  background:linear-gradient(135deg,var(--whatsapp),#128C7E);
+  color:#fff;
+  font-family:'Orbitron',sans-serif;
+  font-weight:700;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  border:none;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+  clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);
+}
+.bl-pack-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,.5)}
+.bl-pack-btn svg{width:18px;height:18px}
+
+/* ===== HOW IT WORKS ===== */
+.bl-how{padding:100px 40px;position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(176,38,255,.05),transparent)}
+.bl-how-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+  position:relative;
+}
+.bl-how-grid::before{
+  content:'';position:absolute;top:80px;left:15%;right:15%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--magenta),transparent);
+  z-index:0;
+}
+.bl-how-step{
+  position:relative;text-align:center;
+  background:rgba(10,1,24,.7);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  padding:40px 24px 32px;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  z-index:1;
+}
+.bl-how-step:hover{transform:translateY(-8px);border-color:var(--cyan)}
+
+.bl-step-num{
+  width:60px;height:60px;
+  margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;
+  color:var(--bg-deep);
+  box-shadow:0 0 30px rgba(0,240,255,.5);
+  position:relative;
+}
+.bl-step-num::after{
+  content:'';position:absolute;inset:-4px;
+  border:1px solid var(--cyan);border-radius:50%;
+  animation:ringPulse 2s ease-in-out infinite;
+}
+@keyframes ringPulse{
+  0%{transform:scale(1);opacity:1}
+  100%{transform:scale(1.5);opacity:0}
+}
+.bl-how-step h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:18px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:12px;color:#fff;
+}
+.bl-how-step p{color:var(--text-dim);font-size:14px;line-height:1.6}
+
+/* ===== TESTIMONIALS ===== */
+.bl-testi{padding:100px 40px;position:relative;z-index:2}
+.bl-testi-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.bl-testi-card{
+  background:linear-gradient(180deg,rgba(18,8,42,.8),rgba(10,1,24,.9));
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  padding:30px 24px;
+  position:relative;
+  transition:all .3s;
+}
+.bl-testi-card:hover{transform:translateY(-6px);border-color:var(--magenta)}
+.bl-testi-stars{color:#fbbf24;margin-bottom:14px;font-size:16px;letter-spacing:2px}
+.bl-testi-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px;font-style:italic}
+.bl-testi-author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--border)}
+.bl-testi-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-weight:800;color:var(--bg-deep);
+  flex-shrink:0;
+}
+.bl-testi-info-name{font-size:14px;font-weight:600;color:#fff}
+.bl-testi-info-loc{font-size:11px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+
+/* ===== FAQ ===== */
+.bl-faq{padding:100px 40px;position:relative;z-index:2}
+.bl-faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.bl-faq-item{
+  background:rgba(10,1,24,.6);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:all .3s;
+}
+.bl-faq-item.open{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,240,255,.15)}
+.bl-faq-q{
+  padding:20px 24px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'Orbitron',sans-serif;
+  font-size:15px;font-weight:600;
+  letter-spacing:1px;color:#fff;
+  transition:color .3s;
+}
+.bl-faq-q:hover{color:var(--cyan)}
+.bl-faq-icon{
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--cyan);color:var(--cyan);
+  font-size:18px;transition:transform .3s;
+  flex-shrink:0;
+}
+.bl-faq-item.open .bl-faq-icon{transform:rotate(45deg);background:var(--cyan);color:var(--bg-deep)}
+.bl-faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,padding .4s ease;
+}
+.bl-faq-item.open .bl-faq-a{max-height:300px;padding:0 24px 20px}
+.bl-faq-a p{color:var(--text-dim);font-size:14px;line-height:1.7}
+
+/* ===== CTA SECTION ===== */
+.bl-cta{padding:100px 40px;position:relative;z-index:2;text-align:center}
+.bl-cta-box{
+  max-width:900px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(255,0,229,.1));
+  border:1px solid var(--cyan);
+  padding:60px 40px;
+  position:relative;
+  overflow:hidden;
+  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px);
+}
+.bl-cta-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(0,240,255,.2),transparent 60%);
+  animation:ctaGlow 4s ease-in-out infinite;
+}
+@keyframes ctaGlow{0%,100%{opacity:.5}50%{opacity:1}}
+.bl-cta-box > *{position:relative;z-index:1}
+.bl-cta-box h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(32px,4vw,48px);font-weight:900;
+  letter-spacing:-1px;text-transform:uppercase;
+  margin-bottom:18px;line-height:1.05;
+}
+.bl-cta-box h2 .grad{
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.bl-cta-box p{font-size:17px;color:var(--text-dim);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
+
+/* ===== FOOTER ===== */
+.bl-footer{padding:60px 40px 30px;border-top:1px solid var(--border);position:relative;z-index:2;background:rgba(5,1,15,.9)}
+.bl-footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;margin-bottom:40px}
+.bl-footer-col h4{
+  font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:18px;
+}
+.bl-footer-col p{color:var(--text-dim);font-size:14px;line-height:1.7}
+.bl-footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.bl-footer-col ul li a{color:var(--text-dim);text-decoration:none;font-size:14px;transition:color .3s}
+.bl-footer-col ul li a:hover{color:var(--cyan)}
+.bl-footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--text-faded);letter-spacing:2px;font-family:'JetBrains Mono',monospace}
+
+/* ===== WHATSAPP FLOAT ===== */
+.bl-wa-float{
+  position:fixed;bottom:24px;right:24px;
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--whatsapp),#128C7E);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 0 30px rgba(37,211,102,.6);
+  z-index:99;
+  animation:waFloat 3s ease-in-out infinite,waPulse 2s ease-in-out infinite;
+}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes waPulse{0%,100%{box-shadow:0 0 20px rgba(37,211,102,.6)}50%{box-shadow:0 0 40px rgba(37,211,102,.9)}}
+.bl-wa-float:hover{transform:scale(1.1);animation:none}
+.bl-wa-float svg{width:32px;height:32px;fill:#fff}
+.bl-wa-float::before{
+  content:'';position:absolute;inset:-6px;
+  border:2px solid var(--whatsapp);border-radius:50%;
+  animation:waRing 2s ease-in-out infinite;
+}
+@keyframes waRing{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
+
+/* ===== POPUP MODAL ===== */
+.bl-modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;padding:20px;
+  animation:modalFadeIn .3s ease;
+}
+.bl-modal.open{display:flex}
+@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
+.bl-modal-content{
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-deep));
+  border:1px solid var(--cyan);
+  padding:40px 32px;
+  max-width:480px;width:100%;
+  position:relative;
+  animation:modalPop .4s cubic-bezier(.34,1.56,.64,1);
+  clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px),0 15px);
+}
+@keyframes modalPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.bl-modal-close{
+  position:absolute;top:14px;right:14px;
+  width:32px;height:32px;
+  background:rgba(0,240,255,.1);border:1px solid var(--cyan);
+  color:var(--cyan);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.bl-modal-content h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:14px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.bl-modal-content p{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:24px}
+.bl-modal-promo{
+  background:linear-gradient(135deg,rgba(255,0,229,.2),rgba(0,240,255,.2));
+  border:1px solid var(--magenta);
+  padding:14px 18px;
+  margin-bottom:24px;
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#fff;
+}
+.bl-modal-content .bl-pack-btn{margin-top:0}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:991px){
+  .bl-nav{padding:14px 20px}
+  .bl-nav-links{display:none}
+  .bl-mobile-btn{display:block}
+  .bl-hero{padding:120px 20px 60px}
+  .bl-hero-inner{grid-template-columns:1fr;gap:40px}
+  .bl-hero-visual{height:380px;order:-1}
+  .bl-3d-scene{width:300px;height:300px}
+  .bl-3d-platform{width:110px;height:110px;font-size:48px}
+  .bl-3d-platform.p1{transform:translate(-50%,-50%) translateZ(120px)}
+  .bl-3d-platform.p2{transform:translate(-50%,-50%) rotateY(120deg) translateZ(120px)}
+  .bl-3d-platform.p3{transform:translate(-50%,-50%) rotateY(240deg) translateZ(120px)}
+  .bl-3d-platform svg{width:60px;height:60px}
+  .bl-hero-stats{gap:24px}
+  .bl-stat-num{font-size:24px}
+  .bl-platforms,.bl-packs,.bl-how,.bl-testi,.bl-faq,.bl-cta{padding:70px 20px}
+  .bl-plat-grid,.bl-packs-grid,.bl-how-grid,.bl-testi-grid{grid-template-columns:1fr}
+  .bl-pack.featured{transform:none}
+  .bl-pack.featured:hover{transform:translateY(-12px)}
+  .bl-how-grid::before{display:none}
+  .bl-footer-grid{grid-template-columns:1fr;gap:30px}
+  .bl-cta-box{padding:40px 24px}
+  .bl-wa-float{width:56px;height:56px;bottom:18px;right:18px}
+}
+@media(max-width:480px){
+  .bl-hero h1{font-size:42px}
+  .bl-hero p{font-size:15px}
+  .bl-hero-buttons{flex-direction:column;width:100%}
+  .bl-btn-primary,.bl-btn-ghost{width:100%;justify-content:center}
+  .bl-section-title h2{font-size:30px}
+  .bl-pack-amount{font-size:48px}
+  .bl-pack-price-num,.bl-pack-price-free{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="bl-nav">
+  <a href="#" class="bl-logo">BOOSTLY</a>
+  <div class="bl-nav-links">
+    <a href="#platforms">Plateformes</a>
+    <a href="#packs">Tarifs</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#faq">FAQ</a>
+    <a href="#packs" class="bl-nav-cta">Commander</a>
+  </div>
+  <button class="bl-mobile-btn" id="mobileBtn">☰</button>
+</nav>
+<div class="bl-mobile-menu" id="mobileMenu">
+  <a href="#platforms" onclick="closeMobile()">Plateformes</a>
+  <a href="#packs" onclick="closeMobile()">Tarifs</a>
+  <a href="#how" onclick="closeMobile()">Comment ça marche</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#packs" onclick="closeMobile()">Commander</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="bl-hero">
+  <div class="bl-particles" id="particles"></div>
+  <div class="bl-hero-inner">
+    <div class="bl-hero-content">
+      <div class="bl-hero-badge">Service N°1 au Maroc</div>
+      <h1>
+        <span class="line1">Boostez</span>
+        <span class="line2">Vos Réseaux</span>
+        <span class="line3">Instantanément</span>
+      </h1>
+      <p>Augmentez vos followers Instagram, TikTok et YouTube avec des comptes réels et actifs. Livraison rapide, qualité garantie, prix imbattables. Démarrez gratuitement dès maintenant !</p>
+      <div class="bl-hero-buttons">
+        <a href="#packs" class="bl-btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          Voir les Offres
+        </a>
+        <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20chi%20info%20%3A)" target="_blank" class="bl-btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Direct
+        </a>
+      </div>
+      <div class="bl-hero-stats">
+        <div class="bl-stat"><div class="bl-stat-num">50K+</div><div class="bl-stat-lbl">Clients Satisfaits</div></div>
+        <div class="bl-stat"><div class="bl-stat-num">99%</div><div class="bl-stat-lbl">Taux de Réussite</div></div>
+        <div class="bl-stat"><div class="bl-stat-num">24/7</div><div class="bl-stat-lbl">Support Actif</div></div>
+      </div>
+    </div>
+    <div class="bl-hero-visual">
+      <div class="bl-3d-scene">
+        <div class="bl-3d-platform p1">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+        <div class="bl-3d-platform p2">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
+        </div>
+        <div class="bl-3d-platform p3">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLATFORMS ===== -->
+<section class="bl-platforms" id="platforms">
+  <div class="bl-section-title">
+    <span class="bl-section-tag">Plateformes</span>
+    <h2>3 Plateformes <span class="grad">Une Mission</span></h2>
+    <p>Boostez votre présence sur les réseaux sociaux les plus populaires au monde</p>
+  </div>
+  <div class="bl-plat-grid">
+    <div class="bl-plat-card instagram">
+      <div class="bl-plat-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <h3>Instagram</h3>
+      <p>Boostez vos followers, likes et vues sur Instagram</p>
+      <div class="bl-plat-feat">
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Followers réels</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Livraison rapide</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Sans mot de passe</div>
+      </div>
+    </div>
+    <div class="bl-plat-card tiktok">
+      <div class="bl-plat-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
+      </div>
+      <h3>TikTok</h3>
+      <p>Devenez viral avec plus de followers et vues TikTok</p>
+      <div class="bl-plat-feat">
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Comptes actifs</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Engagement réel</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>100% sécurisé</div>
+      </div>
+    </div>
+    <div class="bl-plat-card youtube">
+      <div class="bl-plat-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </div>
+      <h3>YouTube</h3>
+      <p>Augmentez vos abonnés et vues YouTube facilement</p>
+      <div class="bl-plat-feat">
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Abonnés permanents</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Vues qualitatives</div>
+        <div class="bl-plat-feat-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Garantie satisfait</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKS ===== -->
+<section class="bl-packs" id="packs">
+  <div class="bl-section-title">
+    <span class="bl-section-tag">Tarifs Simples</span>
+    <h2>Choisissez Votre <span class="grad">Pack</span></h2>
+    <p>Des prix imbattables pour booster vos réseaux sociaux. Commandez directement via WhatsApp.</p>
+  </div>
+  <div class="bl-packs-grid">
+
+    <!-- PACK 1 - FREE -->
+    <div class="bl-pack">
+      <div class="bl-pack-name">Pack Découverte</div>
+      <div class="bl-pack-amount">1K</div>
+      <div class="bl-pack-followers">Followers</div>
+      <div class="bl-pack-price">
+        <span class="bl-pack-price-free">GRATUIT</span>
+        <span class="bl-pack-price-currency">0 DH</span>
+      </div>
+      <ul class="bl-pack-features">
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>1 000 followers réels</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Livraison sous 24h</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Toutes plateformes</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Support WhatsApp</li>
+        <li class="disabled"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Garantie premium</li>
+      </ul>
+      <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20Pack%20D%C3%A9couverte%20GRATUIT%20(1K%20Followers).%20Chno%20khassni%20ndir%20%3F" target="_blank" class="bl-pack-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander via WhatsApp
+      </a>
+    </div>
+
+    <!-- PACK 2 - POPULAIRE -->
+    <div class="bl-pack featured">
+      <div class="bl-pack-badge">Populaire</div>
+      <div class="bl-pack-name">Pack Standard</div>
+      <div class="bl-pack-amount">10K</div>
+      <div class="bl-pack-followers">Followers</div>
+      <div class="bl-pack-price">
+        <span class="bl-pack-price-num">100</span>
+        <span class="bl-pack-price-currency">DH</span>
+      </div>
+      <ul class="bl-pack-features">
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>10 000 followers premium</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Livraison sous 12h</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Toutes plateformes</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Support prioritaire 24/7</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Garantie 30 jours</li>
+      </ul>
+      <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20Pack%20Standard%20(10K%20Followers%20-%20100%20DH).%20Chno%20khassni%20ndir%20%3F" target="_blank" class="bl-pack-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander via WhatsApp
+      </a>
+    </div>
+
+    <!-- PACK 3 - PREMIUM -->
+    <div class="bl-pack">
+      <div class="bl-pack-name">Pack Pro</div>
+      <div class="bl-pack-amount">20K</div>
+      <div class="bl-pack-followers">Followers</div>
+      <div class="bl-pack-price">
+        <span class="bl-pack-price-num">300</span>
+        <span class="bl-pack-price-currency">DH</span>
+      </div>
+      <ul class="bl-pack-features">
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>20 000 followers VIP</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Livraison instantanée</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Toutes plateformes</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Account manager dédié</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Garantie à vie</li>
+      </ul>
+      <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20Pack%20Pro%20(20K%20Followers%20-%20300%20DH).%20Chno%20khassni%20ndir%20%3F" target="_blank" class="bl-pack-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander via WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="bl-how" id="how">
+  <div class="bl-section-title">
+    <span class="bl-section-tag">Processus Simple</span>
+    <h2>Comment Ça <span class="grad">Marche</span></h2>
+    <p>Trois étapes simples pour booster votre présence en ligne</p>
+  </div>
+  <div class="bl-how-grid">
+    <div class="bl-how-step">
+      <div class="bl-step-num">1</div>
+      <h3>Choisir Votre Pack</h3>
+      <p>Sélectionnez le pack qui correspond à vos besoins et votre budget</p>
+    </div>
+    <div class="bl-how-step">
+      <div class="bl-step-num">2</div>
+      <h3>Contacter via WhatsApp</h3>
+      <p>Envoyez-nous votre lien et payez via votre méthode préférée</p>
+    </div>
+    <div class="bl-how-step">
+      <div class="bl-step-num">3</div>
+      <h3>Recevoir Vos Followers</h3>
+      <p>Profitez de vos nouveaux followers livrés en temps record</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="bl-testi">
+  <div class="bl-section-title">
+    <span class="bl-section-tag">Témoignages</span>
+    <h2>Ils Nous Font <span class="grad">Confiance</span></h2>
+    <p>Découvrez ce que nos clients pensent de nos services</p>
+  </div>
+  <div class="bl-testi-grid">
+    <div class="bl-testi-card">
+      <div class="bl-testi-stars">★★★★★</div>
+      <p class="bl-testi-text">"Service excellent ! J'ai reçu mes 10K followers en moins de 12h. Les comptes sont réels et actifs. Je recommande vivement BOOSTLY !"</p>
+      <div class="bl-testi-author">
+        <div class="bl-testi-avatar">SA</div>
+        <div>
+          <div class="bl-testi-info-name">Sami A.</div>
+          <div class="bl-testi-info-loc">Casablanca</div>
+        </div>
+      </div>
+    </div>
+    <div class="bl-testi-card">
+      <div class="bl-testi-stars">★★★★★</div>
+      <p class="bl-testi-text">"Incroyable ! Mon TikTok a explosé après le pack Pro. Plus de 20K followers et mes vues ont triplé. Merci BOOSTLY !"</p>
+      <div class="bl-testi-author">
+        <div class="bl-testi-avatar">YK</div>
+        <div>
+          <div class="bl-testi-info-name">Yassine K.</div>
+          <div class="bl-testi-info-loc">Rabat</div>
+        </div>
+      </div>
+    </div>
+    <div class="bl-testi-card">
+      <div class="bl-testi-stars">★★★★★</div>
+      <p class="bl-testi-text">"Le support WhatsApp est top, ils répondent rapidement. Ma chaîne YouTube a gagné des abonnés en quelques heures !"</p>
+      <div class="bl-testi-author">
+        <div class="bl-testi-avatar">FZ</div>
+        <div>
+          <div class="bl-testi-info-name">Fatima Z.</div>
+          <div class="bl-testi-info-loc">Marrakech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="bl-faq" id="faq">
+  <div class="bl-section-title">
+    <span class="bl-section-tag">FAQ</span>
+    <h2>Questions <span class="grad">Fréquentes</span></h2>
+    <p>Toutes les réponses à vos questions</p>
+  </div>
+  <div class="bl-faq-list">
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Les followers sont-ils réels ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>Oui, tous nos followers proviennent de comptes réels et actifs. Nous ne vendons jamais de comptes bots ou fake.</p></div>
+    </div>
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Combien de temps pour la livraison ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>La livraison varie selon le pack : Pack Découverte sous 24h, Pack Standard sous 12h, Pack Pro instantanée.</p></div>
+    </div>
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Dois-je donner mon mot de passe ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>Non, jamais ! Nous avons uniquement besoin du lien public de votre profil. Votre compte reste 100% sécurisé.</p></div>
+    </div>
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Quels modes de paiement acceptez-vous ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>Nous acceptons les paiements via WhatsApp : virement bancaire, paiement mobile (Orange Money, inwi money), espèces à Casablanca.</p></div>
+    </div>
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Puis-je perdre des followers après ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>Nos packs Standard et Pro incluent une garantie de remplacement. Si vous perdez des followers, nous les remplaçons gratuitement.</p></div>
+    </div>
+    <div class="bl-faq-item">
+      <div class="bl-faq-q">Comment commander ?<span class="bl-faq-icon">+</span></div>
+      <div class="bl-faq-a"><p>Cliquez simplement sur "Commander via WhatsApp" sur le pack désiré. Vous serez redirigé vers WhatsApp avec un message pré-rempli.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="bl-cta">
+  <div class="bl-cta-box">
+    <h2>Prêt à <span class="grad">Décoller</span> ?</h2>
+    <p>Rejoignez plus de 50 000 créateurs qui ont déjà boosté leur présence sur les réseaux sociaux avec BOOSTLY.</p>
+    <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20bda%20daba%20%3A)" target="_blank" class="bl-btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commencer Maintenant
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bl-footer">
+  <div class="bl-footer-grid">
+    <div class="bl-footer-col">
+      <a href="#" class="bl-logo" style="margin-bottom:18px;display:inline-flex">BOOSTLY</a>
+      <p>Le service N°1 au Maroc pour booster vos réseaux sociaux. Followers réels, livraison rapide, qualité garantie.</p>
+    </div>
+    <div class="bl-footer-col">
+      <h4>Plateformes</h4>
+      <ul>
+        <li><a href="#platforms">Instagram</a></li>
+        <li><a href="#platforms">TikTok</a></li>
+        <li><a href="#platforms">YouTube</a></li>
+      </ul>
+    </div>
+    <div class="bl-footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/212617499697">📱 +212 617 499 697</a></li>
+        <li><a href="#packs">💎 Voir les Tarifs</a></li>
+        <li><a href="#faq">❓ FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bl-footer-bottom">© 2026 BOOSTLY · TOUS DROITS RÉSERVÉS · MADE IN MAROC ◆</div>
+</footer>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!" target="_blank" class="bl-wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===== POPUP MODAL ===== -->
+<div class="bl-modal" id="promoModal">
+  <div class="bl-modal-content">
+    <button class="bl-modal-close" onclick="closeModal()">✕</button>
+    <h3>🎁 Offre Spéciale</h3>
+    <div class="bl-modal-promo">⚡ 1000 Followers GRATUITS ⚡</div>
+    <p>Profitez de notre pack découverte <strong style="color:var(--cyan)">100% GRATUIT</strong> pour tester notre service. Aucune carte bancaire requise. Livraison sous 24h !</p>
+    <a href="https://wa.me/212617499697?text=Salam%20BOOSTLY!%20Bghit%20Pack%20D%C3%A9couverte%20GRATUIT%20(1K%20Followers).%20Chno%20khassni%20ndir%20%3F" target="_blank" class="bl-pack-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Réclamer Maintenant
+    </a>
+  </div>
+</div>
+
+<script>
+// ===== Mobile Menu =====
+document.getElementById('mobileBtn').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// ===== FAQ Accordion =====
+document.querySelectorAll('.bl-faq-q').forEach(function(q){
+  q.addEventListener('click', function(){
+    var item = q.parentElement;
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.bl-faq-item').forEach(function(i){i.classList.remove('open')});
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// ===== Promo Modal =====
+function closeModal(){document.getElementById('promoModal').classList.remove('open')}
+setTimeout(function(){
+  if(!sessionStorage.getItem('promoSeen')){
+    document.getElementById('promoModal').classList.add('open');
+    sessionStorage.setItem('promoSeen','1');
+  }
+}, 4000);
+
+// ===== Floating Particles =====
+(function(){
+  var container = document.getElementById('particles');
+  if(!container) return;
+  var colors = ['#00f0ff','#ff00e5','#b026ff','#39ff14'];
+  for(var i=0;i<20;i++){
+    var p = document.createElement('div');
+    p.className = 'bl-particle';
+    p.style.left = Math.random()*100 + '%';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.boxShadow = '0 0 10px ' + p.style.background;
+    p.style.animationDuration = (8 + Math.random()*8) + 's';
+    p.style.animationDelay = Math.random()*8 + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ===== Smooth scroll for anchors =====
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>
